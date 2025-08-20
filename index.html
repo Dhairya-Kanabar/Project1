@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Clock</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #282c34;
+      color: #61dafb;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    #clock {
+      font-size: 72px;
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+    button {
+      background: #61dafb;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #282c34;
+      box-shadow: 0 4px 6px rgba(97, 218, 251, 0.5);
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #21a1f1;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Live Digital Clock</h1>
+  <div id="clock">--:--:--</div>
+  <button id="toggleFormatBtn">Switch to 12-hour format</button>
+
+  <script>
+    const clock = document.getElementById('clock');
+    const toggleBtn = document.getElementById('toggleFormatBtn');
+    let use24Hour = true;
+
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      let seconds = now.getSeconds();
+      let ampm = '';
+
+      if (!use24Hour) {
+        ampm = hours >= 12 ? ' PM' : ' AM';
+        hours = hours % 12 || 12; // convert to 12-hour format
+      }
+
+      const pad = (num) => String(num).padStart(2, '0');
+
+      clock.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}${ampm}`;
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      use24Hour = !use24Hour;
+      toggleBtn.textContent = use24Hour
+        ? 'Switch to 12-hour format'
+        : 'Switch to 24-hour format';
+      updateClock();
+    });
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+</body>
+</html>
